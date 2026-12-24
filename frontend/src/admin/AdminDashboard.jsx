@@ -35,7 +35,7 @@ const AdminDashboard = () => {
   }, [user, navigate]);
 
   const cardStyle = {
-    padding: '25px',
+    padding: '24px 18px',
     background: '#18181b',
     border: '1px solid rgba(255, 255, 255, 0.05)',
     borderRadius: '12px',
@@ -44,17 +44,41 @@ const AdminDashboard = () => {
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'center',
-    gap: '10px'
+    alignItems: 'center',
+    gap: '10px',
+    minWidth: 0,
+    overflow: 'hidden'
   };
 
   const numberStyle = {
-    fontSize: '2.5rem',
+    fontSize: 'clamp(1.6rem, 2.5vw, 2.2rem)',
     fontWeight: '700',
-    color: '#f97316'
+    color: '#f97316',
+    lineHeight: 1.2,
+    maxWidth: '100%',
+    overflowWrap: 'anywhere',
+    fontVariantNumeric: 'tabular-nums'
+  };
+
+  const formattedRevenue = stats
+    ? Number(stats.totalRevenue || 0).toLocaleString('en-IN', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      })
+    : '0.00';
+
+  const revenueStyle = {
+    ...numberStyle,
+    fontSize:
+      formattedRevenue.length > 12
+        ? 'clamp(1.1rem, 1.6vw, 1.45rem)'
+        : formattedRevenue.length > 9
+        ? 'clamp(1.3rem, 2vw, 1.7rem)'
+        : 'clamp(1.5rem, 2.3vw, 2rem)'
   };
 
   return (
-    <div style={{ padding: '20px', maxWidth: '1000px', margin: '0 auto' }}>
+    <div style={{ padding: '20px', maxWidth: '1150px', margin: '0 auto' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '15px', marginBottom: '5px' }}>
         <img src="/ShopNestLogo.png" alt="Logo" style={{ height: '40px', width: '40px', borderRadius: '8px', objectFit: 'cover', filter: 'drop-shadow(0 0px 10px rgba(249, 115, 22, 0.3))' }} />
         <h2 style={{ margin: 0 }}>Admin Dashboard</h2>
@@ -62,22 +86,22 @@ const AdminDashboard = () => {
       <p style={{ color: '#a1a1aa', marginBottom: '30px', fontSize: '1.1rem' }}>Welcome back, <span style={{color: '#fff'}}>{user?.name}</span></p>
       
       {stats ? (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '20px' }}>
           <div style={cardStyle}>
-            <h4 style={{ color: '#a1a1aa', fontSize: '1rem' }}>Total Orders</h4>
+            <h4 style={{ color: '#a1a1aa', fontSize: '1rem', marginBottom: 0 }}>Total Orders</h4>
             <div style={numberStyle}>{stats.totalOrders}</div>
           </div>
           <div style={cardStyle}>
-            <h4 style={{ color: '#a1a1aa', fontSize: '1rem' }}>Total Products</h4>
+            <h4 style={{ color: '#a1a1aa', fontSize: '1rem', marginBottom: 0 }}>Total Products</h4>
             <div style={numberStyle}>{stats.totalProducts}</div>
           </div>
           <div style={cardStyle}>
-            <h4 style={{ color: '#a1a1aa', fontSize: '1rem' }}>Total Users</h4>
+            <h4 style={{ color: '#a1a1aa', fontSize: '1rem', marginBottom: 0 }}>Total Users</h4>
             <div style={numberStyle}>{stats.totalUsers}</div>
           </div>
           <div style={cardStyle}>
-            <h4 style={{ color: '#a1a1aa', fontSize: '1rem' }}>Total Revenue</h4>
-            <div style={numberStyle}>₹{stats.totalRevenue.toFixed(2)}</div>
+            <h4 style={{ color: '#a1a1aa', fontSize: '1rem', marginBottom: 0 }}>Total Revenue</h4>
+            <div style={revenueStyle} title={`₹${formattedRevenue}`}>₹{formattedRevenue}</div>
           </div>
         </div>
       ) : (

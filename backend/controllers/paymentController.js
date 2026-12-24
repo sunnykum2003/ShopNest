@@ -8,15 +8,15 @@ const createOrder = async (req, res) => {
       key_secret: process.env.RAZORPAY_KEY_SECRET,
     });
     
-    // Razorpay accepts amount in paise
+    // Razorpay accepts amount in paise (integer)
     const options = {
-      amount: req.body.amount * 100,
+      amount: Math.round(req.body.amount * 100),
       currency: "INR",
     };
     
     const order = await instance.orders.create(options);
     if (!order) return res.status(500).send("Some error occured");
-    res.json(order);
+    res.json({ ...order, keyId: process.env.RAZORPAY_KEY_ID });
   } catch (error) {
     res.status(500).send(error);
   }
